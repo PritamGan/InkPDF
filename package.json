@@ -1,0 +1,54 @@
+{
+  "name": "inkpdf",
+  "version": "1.8.0",
+  "private": true,
+  "description": "Tablet-first offline PDF annotation web app \u2014 pen, laser, highlighter, shapes, eraser and cover tools with per-document saved annotations.",
+  "keywords": [
+    "pdf",
+    "annotation",
+    "pdf-annotation",
+    "highlighter",
+    "eraser",
+    "tablet",
+    "pwa",
+    "offline",
+    "nextjs",
+    "pdfjs"
+  ],
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "build:static": "NEXT_EXPORT=1 next build",
+    "start": "next start -p 3000",
+    "lint": "eslint .",
+    "postinstall": "node -e \"const fs=require('fs');const p=require('path');const src=p.join(process.cwd(),'node_modules/pdfjs-dist/build/pdf.worker.min.mjs');if(fs.existsSync(src)){fs.copyFileSync(src,p.join(process.cwd(),'public/pdf.worker.min.mjs'));fs.cpSync(p.join(process.cwd(),'node_modules/pdfjs-dist/cmaps'),p.join(process.cwd(),'public/pdfjs/cmaps'),{recursive:true});fs.cpSync(p.join(process.cwd(),'node_modules/pdfjs-dist/standard_fonts'),p.join(process.cwd(),'public/pdfjs/standard_fonts'),{recursive:true});console.log('pdf.js assets copied to public/')}else{console.log('pdfjs-dist not installed yet, skipping asset copy')}\""
+  },
+  "dependencies": {
+    "@radix-ui/react-alert-dialog": "^1.1.14",
+    "@radix-ui/react-slider": "^1.3.5",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tooltip": "^1.2.7",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.525.0",
+    "next": "^16.1.1",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sonner": "^2.0.6",
+    "tailwind-merge": "^3.3.1",
+    "zustand": "^5.0.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.0",
+    "@types/node": "^25.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.1.1",
+    "tailwindcss": "4.3.0",
+    "tw-animate-css": "^1.3.5",
+    "typescript": "^5"
+  }
+}
